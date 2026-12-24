@@ -5,6 +5,6 @@
 - אתר סטטי בלי התקנה: פותחים את `index.html`.
 - הטקסטים והתמונות מהמודעה של המקום: https://www.weekend.co.il/villas/villa-clil-hateva
 - הטלפון והוואטסאפ נמצאים בראש הקובץ `js/main.js`, תחת `BIZ`.
-- הווילון שנפתח נמצא בסוף `js/main.js`. התמונות שמאחוריו מוגדרות ב-`data-pics` של `.win` בתוך `index.html`.
+- החלון עם הפרטים מהבית נמצא ב-`index.html`, בתוך `.win`. הקוד שמרחיב את התמונה שבוחרים נמצא בסוף `js/main.js`.
 - האתר מסומן `noindex` ו-`robots.txt` חוסם מנועי חיפוש.
 - הגופנים: Playpen Sans Hebrew ו-Rubik, ברישיון OFL (`fonts/LICENSE.txt`).

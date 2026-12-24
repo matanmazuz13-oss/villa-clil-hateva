@@ -291,14 +291,19 @@ h2{font-size:clamp(34px,3.700vw,60px);line-height:1.16;letter-spacing:-.01em;col
 .ho-g .c{grid-column:6/10;aspect-ratio:auto;height:100%}.ho-g .d{grid-column:10/-1;aspect-ratio:auto;height:100%}
 .ho-g .c img,.ho-g .d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.window{margin-top:clamp(66px,8vw,130px);padding-block:clamp(50px,6vw,96px);background:var(--mist)}
+.details{margin-top:clamp(66px,8vw,130px);padding-block:clamp(50px,6vw,96px);background:var(--mist)}
 .wi-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 60px}
-.win{position:relative;display:block;width:100%;height:clamp(420px,76svh,760px);margin-top:clamp(24px,3vw,42px);border:clamp(12px,1.500vw,22px) solid var(--lime);border-radius:8px;box-shadow:inset 0 0 0 3px rgba(20,59,58,.2),0 0 0 3px #92ac25;background:#dce9e6;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.win:active{cursor:grabbing}
-.glass{position:absolute;inset:0}.glass img{width:100%;height:100%;object-fit:cover;display:block}
-.glass::after{content:"";position:absolute;inset:0 auto 0 50%;width:clamp(10px,1.200vw,18px);transform:translateX(-50%);background:var(--lime);box-shadow:0 0 0 2px #92ac25}
-.win canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.win .say{position:absolute;left:16px;bottom:16px;padding:8px 20px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font-size:20px;font-weight:500}.win .say:empty{display:none}
+/* one wide lime window, like the window frames of the house */
+.win{--bar:clamp(8px,.850vw,13px);display:flex;gap:var(--bar);height:clamp(420px,66svh,680px);margin-top:clamp(24px,3vw,42px);padding:var(--bar);background:var(--lime);border-radius:8px;box-shadow:0 0 0 3px #92ac25,0 24px 44px -26px rgb(14 44 42/.7);container-type:inline-size}
+.pane{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#dce9e6;box-shadow:0 0 0 2px #92ac25;cursor:pointer;transition:flex-grow .7s var(--ease)}
+.pane.on{flex-grow:7;cursor:zoom-in}
+/* the photo keeps its size while the pane grows, so nothing stretches */
+.pane img{position:absolute;top:0;left:var(--x);width:max(56cqw,100%);max-width:none;height:100%;object-fit:cover;object-position:var(--x) 50%;transform:translateX(calc(-1*var(--x)));transition:filter .4s}
+.pane:not(.on) img{filter:brightness(.86)}
+.pane span{position:absolute;right:14px;bottom:14px;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font-size:20px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .25s}
+.pane.on span{opacity:1;transition-delay:.35s}
+@media (hover:hover){.pane:not(.on):hover img{filter:none}}
+.pane:focus-visible{outline:4px solid var(--focus);outline-offset:-4px;z-index:1}
 
 .pool .po-a{width:100%;height:min(92svh,56vw);border-radius:0;display:block}
 .po-g{display:grid;grid-template-columns:1.100fr 1fr 1fr;gap:clamp(12px,1.500vw,24px);align-items:start;padding-top:clamp(28px,3.500vw,56px)}
@@ -336,7 +341,10 @@ h2{font-size:clamp(34px,3.700vw,60px);line-height:1.16;letter-spacing:-.01em;col
   .hero h1{font-size:min(19.500vw,130px);line-height:1.15}
   .hero p{font-size:19px;margin-top:4px;padding-left:46px;text-wrap:pretty}.hero-act{margin-inline-end:72px;margin-top:16px}.hero-act .line{display:none}.hero-act .btn{flex:1}
   .hero .dots{bottom:60px}
-  .win{width:calc(100% + 2*var(--gutter) - 16px);margin-inline:calc(8px - var(--gutter));height:min(64svh,500px)}.win .say{font-size:18px}
+  .win{flex-direction:column;height:auto;width:calc(100% + 2*var(--gutter) - 16px);margin-inline:calc(8px - var(--gutter))}
+  .pane{flex:none;height:62px;transition:height .55s var(--ease)}.pane.on{height:58vw}
+  .pane img{left:0;top:50%;width:100%;height:58vw;transform:translateY(-50%)}.pane:not(.on) img{filter:brightness(.62)}
+  .pane span{opacity:1;right:16px;bottom:11px;font-size:19px}.pane:not(.on) span{padding:8px 0;background:none;color:#fff}.pane.on span{transition-delay:0s}
   .ro-g .pic,.ro-g .a,.ro-g .d{grid-column:1/-1;aspect-ratio:1.600}.ro-g .b,.ro-g .c{grid-column:span 6;aspect-ratio:1.050}.ro-g .d{order:1}.ro-g .e,.ro-g .f{order:2;grid-column:span 6;aspect-ratio:1.050}
 }
 @media (max-width:350px){.h-t{padding:0 16px}.hero p{font-size:18px;line-height:1.4}}

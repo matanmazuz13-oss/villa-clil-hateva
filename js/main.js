@@ -378,55 +378,9 @@ new IntersectionObserver(([e]) => $(".head").classList.toggle("solid", !e.isInte
 // runs once the part is near, and then again with every scroll
 const follow = (el, fn) => near(el, () => { let due = 0; const go = () => { due = due || requestAnimationFrame(() => { due = 0; fn(); }); }; addEventListener("scroll", go, { passive: true }); addEventListener("resize", go); fn(); });
 
-// ---------- the checked curtain: drag it aside, another photo waits behind it ----------
+// ---------- the window: the chosen pane grows, a second press opens the photo ----------
 (() => {
-  const box = $(".win"), cv = $("canvas", box), img = $("img", box), say = $(".say", box), c = cv.getContext("2d");
-  const pics = box.dataset.pics.split(","), CELL = 30, PLEATS = 9, N = 126, MIN = 0.17;
-  const tex = document.createElement("canvas"), t = tex.getContext("2d");
-  let W = 0, H = 0, R = 1, w = 1, goal = 0.84, vw = 0, lean = 0, vl = 0, i = 0, opened = false, busy = false, run = false, last = 0, drag = null, touched = false;
-  const cap = (k) => (PHOTOS[k] || [])[2] || "";
-  const size = () => {
-    const r = cv.getBoundingClientRect(); if (!r.width) return; R = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * R; cv.height = H * R;
-    // the cloth itself: one and a half widths of checked fabric
-    const L = Math.ceil((W * 1.35) / (CELL * 2)) * CELL * 2; tex.width = L; tex.height = Math.ceil(H); t.fillStyle = "#fff"; t.fillRect(0, 0, L, H); t.fillStyle = "rgba(28,104,102,.62)";
-    for (let x = 0; x < L; x += CELL * 2) t.fillRect(x, 0, CELL, H); for (let y = 0; y < H; y += CELL * 2) t.fillRect(0, y, L, CELL);
-    draw();
-  };
-  const draw = () => {
-    c.setTransform(R, 0, 0, R, 0, 0); c.clearRect(0, 0, W, H);
-    const ph = (u) => u * PLEATS * 2 * Math.PI + Math.sin(u * 17) * 0.9, cw = w * W, fold = 0.35 + (1 - w) * 0.65, amp = (cw / PLEATS) * 0.12 * fold, x = (u) => W - u * cw + Math.sin(ph(u)) * amp, top = 14;
-    c.save(); c.transform(1, 0, lean, 1, 0, 0);
-    const sh = c.createLinearGradient(x(1) - 26, 0, x(1) + 4, 0); sh.addColorStop(0, "rgba(8,34,34,0)"); sh.addColorStop(1, "rgba(8,34,34,.4)"); c.fillStyle = sh; c.fillRect(x(1) - 26, top, 31, H - top - 10);
-    for (let k = 0; k < N; k++) {
-      const u = k / N, a = x(u), b = x((k + 1) / N), left = Math.min(a, b), d = Math.abs(a - b) + 0.8, f = Math.cos(ph(u)), hem = H - 6 + f * 3 * fold;
-      c.drawImage(tex, u * tex.width, 0, tex.width / N, tex.height, left, top, d, hem - top);
-      c.fillStyle = f > 0 ? "rgba(8,44,43," + (f * (0.24 + fold * 0.34)).toFixed(3) + ")" : "rgba(255,255,255," + (-f * 0.22 * fold).toFixed(3) + ")"; c.fillRect(left, top, d, hem - top);
-    }
-    c.restore();
-    // the rod and its rings
-    c.fillStyle = "#6b4a2c"; c.fillRect(0, 9, W, 9); c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(0, 10, W, 2);
-    c.strokeStyle = "#d9a23a"; c.lineWidth = 3.5; for (let k = 0; k <= PLEATS; k++) { c.beginPath(); c.ellipse(W - ((k + 0.25) / (PLEATS + 0.5)) * cw, 14, 5, 10, 0, 0, 7); c.stroke(); }
-  };
-  const note = () => {
-    const open = w < 0.4; box.dataset.w = w.toFixed(2);
-    if (open && !opened) { opened = true; say.textContent = cap(pics[i]); box.setAttribute("aria-pressed", "true"); }
-    // closed again: put the next photo behind the cloth while nobody can see
-    if (opened && w > 0.985) { opened = false; say.textContent = ""; box.setAttribute("aria-pressed", "false"); i = (i + 1) % pics.length; img.src = "img/photos/" + pics[i] + ".webp"; box.dataset.pic = pics[i]; new Image().src = "img/photos/" + pics[(i + 1) % pics.length] + ".webp"; }
-  };
-  const loop = (now) => {
-    if (!run) return; const dt = Math.min(0.06, last ? (now - last) / 1000 : 0.016); last = now; const was = w;
-    for (let k = 0; k < 8; k++) { const h = dt / 8; if (drag) { w += (goal - w) * Math.min(1, h * 26); } else { vw += ((goal - w) * 46 - vw * 11.5) * h; w += vw * h; if (w > 1) { w = 1; vw = 0; } } }
-    const speed = (w - was) / dt; for (let k = 0; k < 8; k++) { const h = dt / 8; vl += ((-speed * 0.055 - lean) * 70 - vl * 5.5) * h; lean += vl * h; } lean = Math.max(-0.16, Math.min(0.16, lean));
-    draw(); note(); if (!drag && Math.abs(goal - w) < 0.0008 && Math.abs(vw) < 0.002 && Math.abs(lean) < 0.0006) { w = goal; lean = 0; draw(); note(); run = false; return; }
-    requestAnimationFrame(loop);
-  };
-  const go = () => { if (reduce) { w = goal; lean = 0; draw(); note(); return; } if (!run) { run = true; last = 0; requestAnimationFrame(loop); } };
-  const flip = () => { goal = goal < 0.5 ? 1 : MIN; go(); };
-  box.addEventListener("pointerdown", (e) => { if (e.button) return; drag = { x: e.clientX, g: w, far: 0 }; touched = true; box.setPointerCapture(e.pointerId); });
-  box.addEventListener("pointermove", (e) => { if (!drag) return; const d = e.clientX - drag.x; drag.far = Math.max(drag.far, Math.abs(d)); if (drag.far > 6) { goal = Math.max(MIN, Math.min(1, drag.g - d / W)); go(); } });
-  const drop = (e) => { if (!drag) return; const far = drag.far, from = drag.g; drag = null; vw = 0; if (e.type === "pointerup" && far <= 6) { goal = from > 0.99 || from > 0.5 ? 1 : MIN; flip(); return; } if (far > 6) { goal = goal < from ? (goal < 0.62 ? MIN : goal) : goal > 0.42 ? 1 : goal; go(); } };
-  box.addEventListener("pointerup", drop); box.addEventListener("pointercancel", drop);
-  box.addEventListener("click", (e) => { if (e.detail === 0) flip(); });       // keyboard and screen readers
-  new ResizeObserver(size).observe(cv); w = reduce ? goal : 1; size();
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (!touched) go(); } }, { threshold: 0.5 }).observe(box);
+  const panes = $$(".win .pane"), keys = panes.map((b) => b.dataset.k);
+  const open = (b) => panes.forEach((q) => { q.classList.toggle("on", q === b); q.setAttribute("aria-expanded", q === b); });
+  panes.forEach((b, i) => (b.onclick = () => (b.classList.contains("on") ? openLb(keys, i, b) : open(b))));
 })();

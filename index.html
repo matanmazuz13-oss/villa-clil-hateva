@@ -13,7 +13,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="img/photos/pool.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/playpen-sans-hebrew-hebrew-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261224-135715">
+<link rel="stylesheet" href="css/style.css?v=20261224-154133">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -21,13 +21,13 @@
 <header class="head">
   <button class="burger" aria-label="תפריט" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   <a class="brand" href="#top" aria-label="וילה כליל הטבע, לראש הדף"><span class="he-b">כליל הטבע</span></a>
-  <nav class="links" aria-label="ניווט ראשי"><a href="#house">הבית</a><a href="#window">הווילון</a><a href="#pool">הבריכה</a><a href="#evening">החצר</a><a href="#rooms">החדרים</a><a href="#klil">בכליל</a><a href="#know">כדאי לדעת</a></nav>
+  <nav class="links" aria-label="ניווט ראשי"><a href="#house">הבית</a><a href="#details">הפרטים</a><a href="#pool">הבריכה</a><a href="#evening">החצר</a><a href="#rooms">החדרים</a><a href="#klil">בכליל</a><a href="#know">כדאי לדעת</a></nav>
   <a class="btn" href="#contact" data-book aria-haspopup="dialog">בדיקת זמינות</a>
 </header>
 <div class="drawer" id="menu">
   <nav aria-label="תפריט">
     <button class="x round-x" aria-label="סגירת התפריט">×</button>
-    <a class="l" href="#house">הבית</a><a class="l" href="#window">הווילון</a><a class="l" href="#pool">הבריכה</a><a class="l" href="#evening">החצר</a><a class="l" href="#rooms">החדרים</a><a class="l" href="#klil">בכליל</a><a class="l" href="#know">כדאי לדעת</a><a class="l" href="#gallery">תמונות</a>
+    <a class="l" href="#house">הבית</a><a class="l" href="#details">הפרטים</a><a class="l" href="#pool">הבריכה</a><a class="l" href="#evening">החצר</a><a class="l" href="#rooms">החדרים</a><a class="l" href="#klil">בכליל</a><a class="l" href="#know">כדאי לדעת</a><a class="l" href="#gallery">תמונות</a>
     <a class="l" href="#contact">בדיקת זמינות</a>
     <div class="d-foot"><a data-wa="שלום, אשמח לפרטים על וילה כליל הטבע">הודעה בוואטסאפ</a><a data-tel dir="ltr">054-549-7353</a></div>
   </nav>
@@ -55,15 +55,11 @@
   </div>
 </section>
 
-<!-- הווילון: גוררים אותו הצידה. אחרי כל סגירה מחכה תמונה אחרת -->
-<section class="window" id="window">
+<!-- חלון רחב עם שש שמשות. השמשה שבוחרים מתרחבת, ולחיצה נוספת פותחת את התמונה -->
+<section class="details" id="details">
   <div class="wrap">
-    <div class="wi-h"><h2>פותחים את הווילון</h2><p class="lead">גוררים את הווילון ימינה, או לוחצים עליו. בכל פתיחה מחכה תמונה אחרת.</p></div>
-    <button type="button" class="win" data-pics="kitchen-2,sky,garden,pans,bath,dusk" aria-label="וילון משובץ. לוחצים כדי לפתוח או לסגור" aria-pressed="false">
-      <span class="glass"><img src="img/photos/kitchen-2.webp" alt="" loading="lazy" draggable="false"></span>
-      <canvas aria-hidden="true"></canvas>
-      <span class="say" aria-live="polite"></span>
-    </button>
+    <div class="wi-h"><h2>הפרטים שבבית</h2><p class="lead">סגנון כפרי, עם פריטים אומנותיים וצבעים בהירים.</p></div>
+    <div class="win"><button type="button" class="pane on" data-k="kitchen-2" aria-expanded="true" style="--x:42%"><img src="img/photos/kitchen-2.webp" width="1600" height="847" alt="המדפים והווילון במטבח" loading="lazy" draggable="false"><span>המטבח</span></button><button type="button" class="pane" data-k="bath" aria-expanded="false" style="--x:4%"><img src="img/photos/bath.webp" width="1600" height="847" alt="חדר רחצה עם כיור מצויר" loading="lazy" draggable="false"><span>כיור מצויר</span></button><button type="button" class="pane" data-k="lamp" aria-expanded="false" style="--x:44%"><img src="img/photos/lamp.webp" width="1600" height="847" alt="ספרים ומנורת לילה" loading="lazy" draggable="false"><span>ספרים ומנורה</span></button><button type="button" class="pane" data-k="fruit" aria-expanded="false" style="--x:46%"><img src="img/photos/fruit.webp" width="1600" height="847" alt="שולחן האוכל מקרוב" loading="lazy" draggable="false"><span>שולחן האוכל</span></button><button type="button" class="pane" data-k="door" aria-expanded="false" style="--x:36%"><img src="img/photos/door.webp" width="1600" height="847" alt="דלת הכניסה" loading="lazy" draggable="false"><span>דלת הכניסה</span></button><button type="button" class="pane" data-k="pomegranate" aria-expanded="false" style="--x:36%"><img src="img/photos/pomegranate.webp" width="1600" height="847" alt="רימון בחצר" loading="lazy" draggable="false"><span>רימון בחצר</span></button></div>
   </div>
 </section>
 
@@ -208,6 +204,6 @@
   <p>האתר משתמש בעוגיות (Cookies) כדי לשפר את חוויית הגלישה. המשך הגלישה באתר מהווה הסכמה לכך.</p>
   <div class="cookie-btns"><button class="ok">אישור</button><button class="no">דחייה</button></div>
 </div>
-<script src="js/main.js?v=20261224-135715"></script>
+<script src="js/main.js?v=20261224-154133"></script>
 </body>
 </html>
